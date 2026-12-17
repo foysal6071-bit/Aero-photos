@@ -65,9 +65,27 @@ jobs:
 
       - name: Build Android APK
         working-directory: ${{ env.APP }}
+        shell: bash
         run: |
-          set -e
-          gradle assembleRelease --no-daemon --stacktrace
+          set -eo pipefail
+          gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+
+      - name: Error summary (on failure)
+        if: failure()
+        shell: bash
+        run: |
+          {
+            echo "## Build errors"
+            echo '```'
+            grep -n -E "^(e: |Error:|.*AndroidManifest.xml.*(Error|error)|.*Suggestion:|.*Attribute .* (is also present|value=)|.*uses-sdk|.*exported|.*FAILED|.*What went wrong)" "$GITHUB_WORKSPACE/build.log" | head -60 || true
+            echo '```'
+            echo "## Manifest merger report (errors)"
+            echo '```'
+            for f in $(find "$APP" -name 'manifest-merger-*-report.txt'); do
+              grep -n -i -B1 -A3 'ERROR' "$f" | head -60 || true
+            done
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Show manifest merger report (on failure)
         if: failure()
