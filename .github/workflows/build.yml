@@ -2,7 +2,7 @@ name: Build Release APK
 
 on:
   push:
-    paths: ['*.zip']
+    paths: ['*.zip', '.github/workflows/build.yml']
   workflow_dispatch:
     inputs:
       minify:
