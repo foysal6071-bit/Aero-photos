@@ -33,7 +33,12 @@ jobs:
           set -e
           FILE="$APP/app/src/main/java/com/lite/gallery/data/Library.kt"
           [ -f "$FILE" ] || { echo "Library.kt not found: $FILE"; exit 1; }
-          if ! grep -q '^import android.media.MediaMetadataRetriever
+          if ! grep -q '^import android.media.MediaMetadataRetriever$' "$FILE"; then
+            sed -i '/^package /a import android.media.MediaMetadataRetriever' "$FILE"
+          fi
+          grep -n 'MediaMetadataRetriever' "$FILE"
+
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
