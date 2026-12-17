@@ -66,6 +66,15 @@ jobs:
           PY
           grep -n 'tools:' "$MANIFEST"
 
+      - name: Fix Kotlin setTab JVM signature clash
+        run: |
+          set -e
+          SRC="$APP/app/src/main/java"
+          grep -RIl --include='*.kt' 'setTab(' "$SRC" | while read -r f; do
+            sed -i 's/setTab(/updateTab(/g' "$f"
+          done
+          echo "Renamed explicit setTab() calls to updateTab()"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
