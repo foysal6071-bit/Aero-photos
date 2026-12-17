@@ -4,11 +4,6 @@ on:
   push:
     paths: ['*.zip', '.github/workflows/build.yml']
   workflow_dispatch:
-    inputs:
-      minify:
-        description: Shrink code and resources (web projects only)
-        type: boolean
-        default: true
 
 permissions:
   contents: write
@@ -19,62 +14,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip and detect project
+      - name: Extract Android project
         run: |
           set -e
           Z=$(find . -maxdepth 1 -name '*.zip' -type f | head -1)
-          [ -n "$Z" ] || { echo "No zip file in repository root"; exit 1; }
+          [ -n "$Z" ] || { echo "ZIP not found"; exit 1; }
           mkdir proj
           unzip -q "$Z" -d proj
-
-          WRAPPER=$(find proj -type f -name gradlew | head -1)
-          [ -n "$WRAPPER" ] || { echo "Android Gradle project not found: ZIP must contain gradlew"; find proj -maxdepth 3 -type f | head -80; exit 1; }
-          APP=$(dirname "$WRAPPER")
+          SETTINGS=$(find proj -type f \( -name settings.gradle -o -name settings.gradle.kts \) | head -1)
+          [ -n "$SETTINGS" ] || { echo "Gradle settings file not found in ZIP"; find proj -maxdepth 4 -type f | head -100; exit 1; }
+          APP=$(dirname "$SETTINGS")
+          [ -f "$APP/app/build.gradle" ] || [ -f "$APP/app/build.gradle.kts" ] || { echo "app Gradle build file missing"; exit 1; }
           echo "APP=$APP" >> "$GITHUB_ENV"
-
-          if [ -f "$APP/package.json" ]; then
-            echo "PROJECT_TYPE=web" >> "$GITHUB_ENV"
-          else
-            echo "PROJECT_TYPE=native" >> "$GITHUB_ENV"
-          fi
-          echo "Detected project directory: $APP"
-
-      - uses: actions/setup-node@v4
-        if: env.PROJECT_TYPE == 'web'
-        with:
-          node-version: 20
+          echo "Android project: $APP"
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
       - name: Build Android APK
         working-directory: ${{ env.APP }}
         run: |
           set -e
-          chmod +x gradlew
-          if [ "$PROJECT_TYPE" = "web" ]; then
-            npm install
-            npm run build
-            npx cap add android
-            npx cap sync android
-            if [ -d resources/res ]; then
-              mkdir -p android/app/src/main/res
-              cp -r resources/res/* android/app/src/main/res/ || true
-            fi
-            if [ -f android/app/build.gradle ]; then
-              sed -i -E 's/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName "[^"]*"/versionName "1.${{ github.run_number }}"/' android/app/build.gradle
-              if [ "${{ inputs.minify }}" != "false" ]; then
-                sed -i 's/minifyEnabled false/minifyEnabled true\n            shrinkResources true/' android/app/build.gradle
-              fi
-            fi
-            cd android
-            chmod +x gradlew
-            ./gradlew assembleRelease --no-daemon
-          else
-            ./gradlew assembleRelease --no-daemon
-          fi
+          gradle assembleRelease --no-daemon
 
       - name: Restore signing key
         uses: actions/cache@v4
@@ -96,7 +63,7 @@ jobs:
           elif [ ! -f ks/app.jks ]; then
             P=$(openssl rand -hex 12)
             printf '%s\n' "$P" > ks/pass.txt
-            printf '%s\n' "gallery" > ks/alias.txt
+            printf '%s\n' gallery > ks/alias.txt
             keytool -genkeypair -keystore ks/app.jks -alias gallery -keyalg RSA -keysize 2048 -validity 10000 -storepass "$P" -keypass "$P" -dname "CN=Gallery"
           fi
 
@@ -108,16 +75,16 @@ jobs:
           [ -n "$IN" ] || { echo "Release APK not found"; find "$APP" -path '*/build/outputs/apk/*' -type f; exit 1; }
           mkdir -p out
           "$BT/zipalign" -p -f 4 "$IN" aligned.apk
-          "$BT/apksigner" sign --ks ks/app.jks --ks-key-alias "$(cat ks/alias.txt)" --ks-pass "pass:$(tr -d '\r\n' < ks/pass.txt)" --key-pass "pass:$(tr -d '\r\n' < ks/pass.txt)" --out "out/Photos-v1.${{ github.run_number }}.apk" aligned.apk
-          "$BT/apksigner" verify "out/Photos-v1.${{ github.run_number }}.apk"
+          "$BT/apksigner" sign --ks ks/app.jks --ks-key-alias "$(cat ks/alias.txt)" --ks-pass "pass:$(tr -d '\r\n' < ks/pass.txt)" --key-pass "pass:$(tr -d '\r\n' < ks/pass.txt)" --out "out/Aero-Photos-v1.${{ github.run_number }}.apk" aligned.apk
+          "$BT/apksigner" verify "out/Aero-Photos-v1.${{ github.run_number }}.apk"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: photos-apk
+          name: aero-photos-apk
           path: out/*.apk
 
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
-          name: Photos v1.${{ github.run_number }}
+          name: Aero Photos v1.${{ github.run_number }}
           files: out/*.apk
