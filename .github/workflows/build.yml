@@ -1,3 +1,4 @@
+
 name: Build Release APK
 
 on:
@@ -13,12 +14,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Extract Android project
         run: |
           set -e
-          Z=$(find . -maxdepth 1 -name '*.zip' -type f | head -1)
+          # একাধিক zip থাকলে যেটা সবশেষে commit হয়েছে সেটা নেওয়া হবে
+          Z=""; BEST=0
+          while IFS= read -r f; do
+            T=$(git log -1 --format=%ct -- "$f" 2>/dev/null || echo 0)
+            [ -z "$T" ] && T=0
+            if [ -z "$Z" ] || [ "$T" -gt "$BEST" ]; then Z="$f"; BEST="$T"; fi
+          done < <(find . -maxdepth 1 -name '*.zip' -type f)
           [ -n "$Z" ] || { echo "ZIP not found"; exit 1; }
+          echo "Using ZIP: $Z"
           mkdir proj
           unzip -q "$Z" -d proj
           SETTINGS=$(find proj -type f \( -name settings.gradle -o -name settings.gradle.kts \) | head -1)
@@ -28,11 +38,13 @@ jobs:
           echo "APP=$APP" >> "$GITHUB_ENV"
           echo "Android project: $APP"
 
-      - name: Fix missing Android media import
+      - name: Fix MediaMetadataRetriever import
         run: |
           set -e
           FILE="$APP/app/src/main/java/com/lite/gallery/data/Library.kt"
           [ -f "$FILE" ] || { echo "Library.kt not found: $FILE"; exit 1; }
+          # ভুল import (android.graphics) মুছে সঠিকটা (android.media) বসানো
+          sed -i '/^import android.graphics.MediaMetadataRetriever$/d' "$FILE"
           if ! grep -q '^import android.media.MediaMetadataRetriever$' "$FILE"; then
             sed -i '/^package /a import android.media.MediaMetadataRetriever' "$FILE"
           fi
@@ -51,7 +63,33 @@ jobs:
         working-directory: ${{ env.APP }}
         run: |
           set -e
-          gradle assembleRelease --no-daemon
+          gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Show manifest merger report (on failure)
+        if: failure()
+        run: |
+          echo "===== merger report: errors ====="
+          for f in $(find "$APP" -name 'manifest-merger-*-report.txt'); do
+            echo "--- $f"
+            grep -n -i -B1 -A6 'ERROR' "$f" | head -150 || true
+          done
+          echo "===== TDLib AAR manifest ====="
+          for f in $(find ~/.gradle/caches -path '*tdlibx*' -name AndroidManifest.xml 2>/dev/null | head -3) \
+                   $(find ~/.gradle/caches -path '*td-1.8*' -name AndroidManifest.xml 2>/dev/null | head -3); do
+            echo "--- $f"; cat "$f"
+          done
+          echo "===== app manifest ====="
+          cat "$APP/app/src/main/AndroidManifest.xml"
+
+      - name: Upload build reports (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-reports
+          path: |
+            ${{ env.APP }}/app/build/outputs/logs/
+            ${{ env.APP }}/app/build/reports/
+          if-no-files-found: ignore
 
       - name: Restore signing key
         uses: actions/cache@v4
