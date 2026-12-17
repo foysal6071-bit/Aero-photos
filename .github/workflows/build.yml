@@ -50,6 +50,22 @@ jobs:
           fi
           grep -n 'MediaMetadataRetriever' "$FILE"
 
+      - name: Resolve Android manifest library conflicts
+        run: |
+          set -e
+          MANIFEST="$APP/app/src/main/AndroidManifest.xml"
+          python3 - "$MANIFEST" <<'PY'
+          import pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          s = p.read_text()
+          if 'xmlns:tools=' not in s:
+              s = s.replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
+          if 'tools:replace=' not in s:
+              s = s.replace('<application\n', '<application\n        tools:replace="android:allowBackup,android:label"\n', 1)
+          p.write_text(s)
+          PY
+          grep -n 'tools:' "$MANIFEST"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
