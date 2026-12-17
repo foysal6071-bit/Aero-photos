@@ -65,12 +65,12 @@ jobs:
           mkdir -p ks
           if [ -n "$KS" ]; then
             echo "$KS" | base64 -d > ks/app.jks
-            echo -n "$KP" > ks/pass.txt
-            echo -n "${KA:-gallery}" > ks/alias.txt
+            printf '%s\n' "$KP" > ks/pass.txt
+            printf '%s\n' "${KA:-gallery}" > ks/alias.txt
           elif [ ! -f ks/app.jks ]; then
             P=$(openssl rand -hex 12)
-            echo -n "$P" > ks/pass.txt
-            echo -n "gallery" > ks/alias.txt
+            printf '%s\n' "$P" > ks/pass.txt
+            printf '%s\n' "gallery" > ks/alias.txt
             keytool -genkeypair -keystore ks/app.jks -alias gallery -keyalg RSA -keysize 2048 -validity 10000 -storepass "$P" -keypass "$P" -dname "CN=Gallery"
           fi
 
