@@ -74,15 +74,20 @@ jobs:
         if: failure()
         shell: bash
         run: |
+          LOG="$GITHUB_WORKSPACE/build.log"
+          N=$(grep -n '^FAILURE:' "$LOG" | head -1 | cut -d: -f1 || true)
+          [ -n "$N" ] || N=$(wc -l < "$LOG")
+          S=$(( N > 80 ? N - 80 : 1 ))
           {
-            echo "## Build errors"
+            echo "## Build errors (log just before FAILURE)"
             echo '```'
-            grep -n -E "^(e: |Error:|.*AndroidManifest.xml.*(Error|error)|.*Suggestion:|.*Attribute .* (is also present|value=)|.*uses-sdk|.*exported|.*FAILED|.*What went wrong)" "$GITHUB_WORKSPACE/build.log" | head -60 || true
+            sed -n "${S},$((N + 12))p" "$LOG" | sed 's/\x1b\[[0-9;]*m//g'
             echo '```'
-            echo "## Manifest merger report (errors)"
+            echo "## Manifest merger report"
             echo '```'
             for f in $(find "$APP" -name 'manifest-merger-*-report.txt'); do
-              grep -n -i -B1 -A3 'ERROR' "$f" | head -60 || true
+              echo "--- $f"
+              grep -n -i -B2 -A4 'ERROR' "$f" | head -80 || true
             done
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
