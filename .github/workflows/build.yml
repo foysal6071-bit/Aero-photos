@@ -80,7 +80,7 @@ jobs:
           IN=$(ls "$APP"/android/app/build/outputs/apk/release/*.apk | head -1)
           mkdir out
           "$BT/zipalign" -p -f 4 "$IN" aligned.apk
-          "$BT/apksigner" sign --ks ks/app.jks --ks-key-alias "$(cat ks/alias.txt)" --ks-pass file:ks/pass.txt --key-pass file:ks/pass.txt --out "out/Photos-v1.${{ github.run_number }}.apk" aligned.apk
+          "$BT/apksigner" sign --ks ks/app.jks --ks-key-alias "$(cat ks/alias.txt)" --ks-pass "pass:$(tr -d '\r\n' < ks/pass.txt)" --key-pass "pass:$(tr -d '\r\n' < ks/pass.txt)" --out "out/Photos-v1.${{ github.run_number }}.apk" aligned.apk
           "$BT/apksigner" verify "out/Photos-v1.${{ github.run_number }}.apk"
 
       - uses: actions/upload-artifact@v4
