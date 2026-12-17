@@ -1,0 +1,95 @@
+name: Build Release APK
+
+on:
+  push:
+    paths: ['*.zip']
+  workflow_dispatch:
+    inputs:
+      minify:
+        description: Shrink code and resources (turn off if the app crashes)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip project
+        run: |
+          Z=$(ls *.zip 2>/dev/null | head -1)
+          [ -n "$Z" ] || { echo "No zip file in repo root"; exit 1; }
+          mkdir proj && unzip -q "$Z" -d proj
+          PKG=$(find proj -name package.json -not -path '*/node_modules/*' | head -1)
+          echo "APP=$(dirname "$PKG")" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build web and Android project
+        working-directory: ${{ env.APP }}
+        run: |
+          npm install
+          npm run build
+          npx cap add android
+          cp -r resources/res/* android/app/src/main/res/
+          sed -i 's|</style>|<item name="android:statusBarColor">#10131c</item><item name="android:navigationBarColor">#10131c</item></style>|g' android/app/src/main/res/values/styles.xml
+          sed -i -E 's/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName "[^"]*"/versionName "1.${{ github.run_number }}"/' android/app/build.gradle
+          if [ "${{ inputs.minify }}" != "false" ]; then
+            sed -i 's/minifyEnabled false/minifyEnabled true\n            shrinkResources true/' android/app/build.gradle
+          fi
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+
+      - name: Restore signing key
+        uses: actions/cache@v4
+        with:
+          path: ks
+          key: signing-key-v1
+
+      - name: Prepare signing key
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+          KP: ${{ secrets.KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.KEY_ALIAS }}
+        run: |
+          mkdir -p ks
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > ks/app.jks
+            echo -n "$KP" > ks/pass.txt
+            echo -n "${KA:-gallery}" > ks/alias.txt
+          elif [ ! -f ks/app.jks ]; then
+            P=$(openssl rand -hex 12)
+            echo -n "$P" > ks/pass.txt
+            echo -n "gallery" > ks/alias.txt
+            keytool -genkeypair -keystore ks/app.jks -alias gallery -keyalg RSA -keysize 2048 -validity 10000 -storepass "$P" -keypass "$P" -dname "CN=Gallery"
+          fi
+
+      - name: Align and sign
+        run: |
+          BT=$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          IN=$(ls "$APP"/android/app/build/outputs/apk/release/*.apk | head -1)
+          mkdir out
+          "$BT/zipalign" -p -f 4 "$IN" aligned.apk
+          "$BT/apksigner" sign --ks ks/app.jks --ks-key-alias "$(cat ks/alias.txt)" --ks-pass file:ks/pass.txt --key-pass file:ks/pass.txt --out "out/Photos-v1.${{ github.run_number }}.apk" aligned.apk
+          "$BT/apksigner" verify "out/Photos-v1.${{ github.run_number }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photos-apk
+          path: out/*.apk
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: Photos v1.${{ github.run_number }}
+          files: out/*.apk
