@@ -48,7 +48,7 @@ jobs:
           gradle-version: '8.13'
 
       - name: Build Android APK
-        working-directory: ${{ env.APP }}
+        working-directory: \${{ env.APP }}
         run: |
           set -e
           gradle assembleRelease --no-daemon
@@ -61,15 +61,15 @@ jobs:
 
       - name: Prepare signing key
         env:
-          KS: ${{ secrets.KEYSTORE_BASE64 }}
-          KP: ${{ secrets.KEYSTORE_PASSWORD }}
-          KA: ${{ secrets.KEY_ALIAS }}
+          KS: \${{ secrets.KEYSTORE_BASE64 }}
+          KP: \${{ secrets.KEYSTORE_PASSWORD }}
+          KA: \${{ secrets.KEY_ALIAS }}
         run: |
           mkdir -p ks
           if [ -n "$KS" ]; then
             echo "$KS" | base64 -d > ks/app.jks
             printf '%s\n' "$KP" > ks/pass.txt
-            printf '%s\n' "${KA:-gallery}" > ks/alias.txt
+            printf '%s\n' "\${KA:-gallery}" > ks/alias.txt
           elif [ ! -f ks/app.jks ]; then
             P=$(openssl rand -hex 12)
             printf '%s\n' "$P" > ks/pass.txt
@@ -85,8 +85,8 @@ jobs:
           [ -n "$IN" ] || { echo "Release APK not found"; find "$APP" -path '*/build/outputs/apk/*' -type f; exit 1; }
           mkdir -p out
           "$BT/zipalign" -p -f 4 "$IN" aligned.apk
-          "$BT/apksigner" sign --ks ks/app.jks --ks-key-alias "$(cat ks/alias.txt)" --ks-pass "pass:$(tr -d '\r\n' < ks/pass.txt)" --key-pass "pass:$(tr -d '\r\n' < ks/pass.txt)" --out "out/Aero-Photos-v1.${{ github.run_number }}.apk" aligned.apk
-          "$BT/apksigner" verify "out/Aero-Photos-v1.${{ github.run_number }}.apk"
+          "$BT/apksigner" sign --ks ks/app.jks --ks-key-alias "$(cat ks/alias.txt)" --ks-pass "pass:$(tr -d '\r\n' < ks/pass.txt)" --key-pass "pass:$(tr -d '\r\n' < ks/pass.txt)" --out "out/Aero-Photos-v1.\${{ github.run_number }}.apk" aligned.apk
+          "$BT/apksigner" verify "out/Aero-Photos-v1.\${{ github.run_number }}.apk"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -95,71 +95,6 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.${{ github.run_number }}
-          name: Aero Photos v1.${{ github.run_number }}
-          files: out/*.apk
- "$FILE"; then
-            sed -i '/^package /a import android.media.MediaMetadataRetriever' "$FILE"
-          fi
-          grep -n 'MediaMetadataRetriever' "$FILE"
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.13'
-
-      - name: Build Android APK
-        working-directory: ${{ env.APP }}
-        run: |
-          set -e
-          gradle assembleRelease --no-daemon
-
-      - name: Restore signing key
-        uses: actions/cache@v4
-        with:
-          path: ks
-          key: signing-key-v1
-
-      - name: Prepare signing key
-        env:
-          KS: ${{ secrets.KEYSTORE_BASE64 }}
-          KP: ${{ secrets.KEYSTORE_PASSWORD }}
-          KA: ${{ secrets.KEY_ALIAS }}
-        run: |
-          mkdir -p ks
-          if [ -n "$KS" ]; then
-            echo "$KS" | base64 -d > ks/app.jks
-            printf '%s\n' "$KP" > ks/pass.txt
-            printf '%s\n' "${KA:-gallery}" > ks/alias.txt
-          elif [ ! -f ks/app.jks ]; then
-            P=$(openssl rand -hex 12)
-            printf '%s\n' "$P" > ks/pass.txt
-            printf '%s\n' gallery > ks/alias.txt
-            keytool -genkeypair -keystore ks/app.jks -alias gallery -keyalg RSA -keysize 2048 -validity 10000 -storepass "$P" -keypass "$P" -dname "CN=Gallery"
-          fi
-
-      - name: Align and sign
-        run: |
-          set -e
-          BT=$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
-          IN=$(find "$APP" -type f -path '*/build/outputs/apk/release/*.apk' | head -1)
-          [ -n "$IN" ] || { echo "Release APK not found"; find "$APP" -path '*/build/outputs/apk/*' -type f; exit 1; }
-          mkdir -p out
-          "$BT/zipalign" -p -f 4 "$IN" aligned.apk
-          "$BT/apksigner" sign --ks ks/app.jks --ks-key-alias "$(cat ks/alias.txt)" --ks-pass "pass:$(tr -d '\r\n' < ks/pass.txt)" --key-pass "pass:$(tr -d '\r\n' < ks/pass.txt)" --out "out/Aero-Photos-v1.${{ github.run_number }}.apk" aligned.apk
-          "$BT/apksigner" verify "out/Aero-Photos-v1.${{ github.run_number }}.apk"
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: aero-photos-apk
-          path: out/*.apk
-
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v1.${{ github.run_number }}
-          name: Aero Photos v1.${{ github.run_number }}
+          tag_name: v1.\${{ github.run_number }}
+          name: Aero Photos v1.\${{ github.run_number }}
           files: out/*.apk
