@@ -1,0 +1,509 @@
+run: 61
+===== build.log (stack frames removed) =====
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:generateReleaseResValues
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:parseReleaseLocalResources
+
+> Task :app:processReleaseMainManifest
+[org.tensorflow:tensorflow-lite:2.14.0] /home/runner/.gradle/caches/8.13/transforms/fc67772b78783c853bb4bd9f4a39b936/transformed/tensorflow-lite-2.14.0/AndroidManifest.xml Warning:
+	Namespace 'org.tensorflow.lite' is used in multiple modules and/or libraries: org.tensorflow:tensorflow-lite:2.14.0, org.tensorflow:tensorflow-lite-api:2.14.0. Please ensure that all modules and libraries have a unique namespace. For more information, See https://developer.android.com/studio/build/configure-app-module#set-namespace
+/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:21:5-66:19 Warning:
+	application@android:icon was tagged at AndroidManifest.xml:21 to replace other declarations but no other declaration present
+/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:21:5-66:19 Warning:
+	application@android:roundIcon was tagged at AndroidManifest.xml:21 to replace other declarations but no other declaration present
+/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:21:5-66:19 Warning:
+	application@android:theme was tagged at AndroidManifest.xml:21 to replace other declarations but no other declaration present
+/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:21:5-66:19 Warning:
+	application@android:requestLegacyExternalStorage was tagged at AndroidManifest.xml:21 to replace other declarations but no other declaration present
+
+> Task :app:processReleaseManifest
+> Task :app:buildKotlinToolingMetadata
+> Task :app:mergeReleaseResources
+> Task :app:javaPreCompileRelease
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:processReleaseManifestForPackage
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:mergeReleaseNativeLibs
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseArtProfile
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libface_detector_v2_jni.so, libtdjni.so, libtensorflowlite_jni.so.
+
+> Task :app:mergeReleaseAssets
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:compressReleaseAssets
+> Task :app:processReleaseResources
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processApplicationManifestReleaseForBundle
+> Task :app:collectReleaseDependencies
+> Task :app:bundleReleaseResources
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:kspReleaseKotlin
+
+> Task :app:compileReleaseKotlin FAILED
+e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/MainActivity.kt:54:60 Unresolved reference 'preferredMinimumDisplayRefreshRate'.
+e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/ui/AppLock.kt:350:24 This API is experimental and is likely to change in the future.
+e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/ui/AppLock.kt:350:35 This API is experimental and is likely to change in the future.
+e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/ui/AppLock.kt:350:50 This API is experimental and is likely to change in the future.
+e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/ui/AppLock.kt:350:53 This API is experimental and is likely to change in the future.
+e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/ui/Zoom.kt:230:97 Unresolved reference 'addPointerInputChange'.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1797595764211.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Aero-photos/Aero-photos/proj/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileReleaseKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileReleaseKotlin'.
+Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
+
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 38s
+36 actionable tasks: 36 executed
+===== manifest merger reports =====
+--- proj/app/build/outputs/logs/manifest-merger-release-report.txt
+-- Merging decision tree log ---
+provider#androidx.core.content.FileProvider
+INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:57:9-65:20
+	android:grantUriPermissions
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:61:13-47
+	android:authorities
+		INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:59:13-57
+	android:exported
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:60:13-37
+	android:name
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:58:13-62
+manifest
+ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:2:1-67:12
+INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:2:1-67:12
+INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:2:1-67:12
+INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:2:1-67:12
+MERGED from [io.coil-kt:coil-video:2.7.0] /home/runner/.gradle/caches/8.13/transforms/ca44ec2dd77e257effce8e8cdb8b7186/transformed/coil-video-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.media3:media3-ui:1.4.1] /home/runner/.gradle/caches/8.13/transforms/b06f1c0b7370972171de4f83d73a38a6/transformed/media3-ui-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-session:1.4.1] /home/runner/.gradle/caches/8.13/transforms/402e13b5a535d12250e5adce4adeda9f/transformed/media3-session-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-effect:1.4.1] /home/runner/.gradle/caches/8.13/transforms/205b805649bab6d9ecab736c751f759b/transformed/media3-effect-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-extractor:1.4.1] /home/runner/.gradle/caches/8.13/transforms/c9f4ac21073ee017b935f7e0457e25db/transformed/media3-extractor-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-muxer:1.4.1] /home/runner/.gradle/caches/8.13/transforms/2a9f31a90a085d4d3dbaa7005b7939dc/transformed/media3-muxer-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-container:1.4.1] /home/runner/.gradle/caches/8.13/transforms/cdd4f56835a954ff2176dc664e9583ad/transformed/media3-container-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-datasource:1.4.1] /home/runner/.gradle/caches/8.13/transforms/67ae98091425bd874cfe52335ac7a400/transformed/media3-datasource-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-decoder:1.4.1] /home/runner/.gradle/caches/8.13/transforms/899d9bdd91b676cd46add198136141de/transformed/media3-decoder-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-database:1.4.1] /home/runner/.gradle/caches/8.13/transforms/1984ea52d401887c8460d99340f9e9d5/transformed/media3-database-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-common:1.4.1] /home/runner/.gradle/caches/8.13/transforms/f9e96f4111162109a00b6213eae77999/transformed/media3-common-1.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.media3:media3-transformer:1.4.1] /home/runner/.gradle/caches/8.13/transforms/6f236ce1091839e23df16854e099eb39/transformed/media3-transformer-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-exoplayer:1.4.1] /home/runner/.gradle/caches/8.13/transforms/a13d8c1b280de25260a2dd8b8de31a48/transformed/media3-exoplayer-1.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.mlkit:face-detection:16.1.6] /home/runner/.gradle/caches/8.13/transforms/07bde2809786d84f46e43384a5cc9430/transformed/face-detection-16.1.6/AndroidManifest.xml:2:1-8:12
+MERGED from [com.google.android.gms:play-services-mlkit-face-detection:17.1.0] /home/runner/.gradle/caches/8.13/transforms/d7b824b5c1c97e5b3c65cd85fb348a19/transformed/play-services-mlkit-face-detection-17.1.0/AndroidManifest.xml:2:1-18:12
+MERGED from [com.google.mlkit:vision-common:17.2.0] /home/runner/.gradle/caches/8.13/transforms/aaa8fa76c6bec116fadb4f1f14ef0fd7/transformed/vision-common-17.2.0/AndroidManifest.xml:2:1-18:12
+MERGED from [com.google.mlkit:common:18.10.0] /home/runner/.gradle/caches/8.13/transforms/e2e928e63c52d6274e5ab924f2b36669/transformed/common-18.10.0/AndroidManifest.xml:2:1-26:12
+MERGED from [com.google.android.gms:play-services-base:18.1.0] /home/runner/.gradle/caches/8.13/transforms/58a8131bbc51d68f97da6958d0f531c1/transformed/play-services-base-18.1.0/AndroidManifest.xml:16:1-24:12
+MERGED from [com.google.mlkit:vision-interfaces:16.1.0] /home/runner/.gradle/caches/8.13/transforms/eebe81d960018feac5601e7fd6ce8c34/transformed/vision-interfaces-16.1.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-tasks:18.0.2] /home/runner/.gradle/caches/8.13/transforms/a8b36dfa02756bbb1126fec14beff968/transformed/play-services-tasks-18.0.2/AndroidManifest.xml:2:1-6:12
+MERGED from [com.google.android.gms:play-services-basement:18.1.0] /home/runner/.gradle/caches/8.13/transforms/014914298cc594d0874ec0032a22a2f9/transformed/play-services-basement-18.1.0/AndroidManifest.xml:16:1-26:12
+MERGED from [androidx.media:media:1.7.0] /home/runner/.gradle/caches/8.13/transforms/2e41a125e04fce1d577311d300f7caf7/transformed/media-1.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.recyclerview:recyclerview:1.3.0] /home/runner/.gradle/caches/8.13/transforms/89b00d0bb1d53ee8c44d64df0a5c46b6/transformed/recyclerview-1.3.0/AndroidManifest.xml:17:1-22:12
+MERGED from [io.coil-kt:coil-compose:2.7.0] /home/runner/.gradle/caches/8.13/transforms/44450554f0d8dc30bf4f250afd49ab03/transformed/coil-compose-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt:coil-compose-base:2.7.0] /home/runner/.gradle/caches/8.13/transforms/d8689b1e52523ae4213d7879d6cb6802/transformed/coil-compose-base-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material3:material3-android:1.3.0] /home/runner/.gradle/caches/8.13/transforms/dbb5b72576fad4b7d490c84aaacf4ab7/transformed/material3-release/AndroidManifest.xml:17:1-22:12
+MERGED from [io.coil-kt:coil:2.7.0] /home/runner/.gradle/caches/8.13/transforms/c7ccd344ff8a2d9c6e07535ed895f5f9/transformed/coil-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt:coil-base:2.7.0] /home/runner/.gradle/caches/8.13/transforms/42c4c1ed1aa99ce30811a0241b4caa86/transformed/coil-base-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /home/runner/.gradle/caches/8.13/transforms/4fd5e9431f237efee90de73c572fd20a/transformed/appcompat-resources-1.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.appcompat:appcompat:1.6.1] /home/runner/.gradle/caches/8.13/transforms/fd2982c843cd4fdf08df83cb7cdba680/transformed/appcompat-1.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.fragment:fragment:1.3.6] /home/runner/.gradle/caches/8.13/transforms/fed3aa3af0a04960843abda0b1492b7f/transformed/fragment-1.3.6/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.activity:activity:1.9.2] /home/runner/.gradle/caches/8.13/transforms/d2ae8b9d45a423c0cdd80dc322a1be72/transformed/activity-1.9.2/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.activity:activity-ktx:1.9.2] /home/runner/.gradle/caches/8.13/transforms/8e148b68b5878dc5689a9aadb583f775/transformed/activity-ktx-1.9.2/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-compose:1.9.2] /home/runner/.gradle/caches/8.13/transforms/fb47132992e78e69810eec6408224326/transformed/activity-compose-1.9.2/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /home/runner/.gradle/caches/8.13/transforms/5a6da7790fb3149b1db88e5659ef1c0a/transformed/savedstate-ktx-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] /home/runner/.gradle/caches/8.13/transforms/11ed3dc48bb11b6d110d5ff26050c095/transformed/savedstate-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.3.0] /home/runner/.gradle/caches/8.13/transforms/e2f8b15ba8da0f23566843f8449d8790/transformed/emoji2-views-helper-1.3.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-core-android:1.7.0] /home/runner/.gradle/caches/8.13/transforms/552e273b500bc19de7c41ece000039fc/transformed/animation-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-ripple-android:1.7.0] /home/runner/.gradle/caches/8.13/transforms/6d104ed20d1214e64e7f6e7614c861a3/transformed/material-ripple-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.7.0] /home/runner/.gradle/caches/8.13/transforms/793733bc225f3a9379573160b9a87eee/transformed/animation-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.0] /home/runner/.gradle/caches/8.13/transforms/79de908c81c98ed805decd07ce089d3e/transformed/foundation-layout-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.0] /home/runner/.gradle/caches/8.13/transforms/7f3f85c05e5cccf7e1d9bf4bfb40fe84/transformed/ui-unit-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.0] /home/runner/.gradle/caches/8.13/transforms/80d3929596d3febe494eef21733110bf/transformed/ui-graphics-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.0] /home/runner/.gradle/caches/8.13/transforms/d2abe5c641b6acc8c693ed38f02e9ec7/transformed/ui-geometry-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.7.0] /home/runner/.gradle/caches/8.13/transforms/931e6bbdd76c32f3d6aba17a83c6bd8a/transformed/ui-util-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.7.0] /home/runner/.gradle/caches/8.13/transforms/ac7ce3a30e99d0cf6ce01eb23f42fbdd/transformed/ui-text-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.13/transforms/bcb8a04d8d54bd8adacc7b0162249924/transformed/emoji2-1.3.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.loader:loader:1.0.0] /home/runner/.gradle/caches/8.13/transforms/3b0718172b7079c391e245856feb38ce/transformed/loader-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.6] /home/runner/.gradle/caches/8.13/transforms/7862630813c6c140cca8f313a3c25ba9/transformed/lifecycle-livedata-core-ktx-2.8.6/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.8.6] /home/runner/.gradle/caches/8.13/transforms/818b0fee4c284a6e37aaf4fd916c0195/transformed/lifecycle-livedata-2.8.6/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.6] /home/runner/.gradle/caches/8.13/transforms/9a68cab28108395286fa49af65964198/transformed/lifecycle-process-2.8.6/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.6] /home/runner/.gradle/caches/8.13/transforms/9c2bfcf737bf41f0a5f43451472d2858/transformed/lifecycle-livedata-core-2.8.6/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.6] /home/runner/.gradle/caches/8.13/transforms/4b2d005d6d64307955c63de769fe62bc/transformed/lifecycle-runtime-ktx-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.8.6] /home/runner/.gradle/caches/8.13/transforms/3b2cd853cdd52ad19c96f0aa5d2ef879/transformed/lifecycle-viewmodel-2.8.6/AndroidManifest.xml:2:1-5:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.6] /home/runner/.gradle/caches/8.13/transforms/d14b0b256656dc112bc75ad64c5be926/transformed/lifecycle-viewmodel-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.6] /home/runner/.gradle/caches/8.13/transforms/419896b62ee177806698d011739959a0/transformed/lifecycle-runtime-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.6] /home/runner/.gradle/caches/8.13/transforms/096fececc72dc8a4266d899fd4306f15/transformed/lifecycle-viewmodel-savedstate-2.8.6/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.6] /home/runner/.gradle/caches/8.13/transforms/2b30df8676e116182cdebf93f254035f/transformed/lifecycle-viewmodel-ktx-2.8.6/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.6] /home/runner/.gradle/caches/8.13/transforms/4ac2ab12e90b1ef0b3aef33556ad04c0/transformed/lifecycle-runtime-compose-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.6] /home/runner/.gradle/caches/8.13/transforms/940b2aeb36ad64175c1a371e67cb138f/transformed/lifecycle-viewmodel-compose-release/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.accompanist:accompanist-drawablepainter:0.32.0] /home/runner/.gradle/caches/8.13/transforms/e9e4616275e94abf529d3b32eee32296/transformed/accompanist-drawablepainter-0.32.0/AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.0] /home/runner/.gradle/caches/8.13/transforms/eb55eebd97bcfb0262a3bddda3db2fc2/transformed/material-icons-extended-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.0] /home/runner/.gradle/caches/8.13/transforms/03b46e43e58262c23c737cc879bfe699/transformed/material-icons-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-android:1.7.0] /home/runner/.gradle/caches/8.13/transforms/2bcc526e555bdf49ceb55f340458ce26/transformed/ui-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.7.0] /home/runner/.gradle/caches/8.13/transforms/f95b75ad8192c7e7ba7aaae956b3438f/transformed/foundation-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] /home/runner/.gradle/caches/8.13/transforms/e70fce34ff030ee89e29c91c1ca4e1f4/transformed/drawerlayout-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] /home/runner/.gradle/caches/8.13/transforms/df2d1a62cca3844908145e2b1ad18577/transformed/viewpager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.0.0] /home/runner/.gradle/caches/8.13/transforms/f654a48f925396bced5adade1991c0fd/transformed/customview-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.autofill:autofill:1.0.0] /home/runner/.gradle/caches/8.13/transforms/fe516df342647789cbf63c89022cbc08/transformed/autofill-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /home/runner/.gradle/caches/8.13/transforms/2979a20ca850a5464ac673a90f07c4db/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/runner/.gradle/caches/8.13/transforms/f8bf7a83bb26020668b28a17b89db7d5/transformed/vectordrawable-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.graphics:graphics-path:1.0.1] /home/runner/.gradle/caches/8.13/transforms/2f6c33aa375760ab6d2cac3e39edce8e/transformed/graphics-path-1.0.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.13/transforms/5cd145fe45692bd109267456e7fe2c1c/transformed/core-1.13.1/AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/runner/.gradle/caches/8.13/transforms/81f3d743d7105ff0d66d3b23a667bf59/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.core:core-ktx:1.13.1] /home/runner/.gradle/caches/8.13/transforms/ffdc7634882b13f09a50a9c989801921/transformed/core-ktx-1.13.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.room:room-runtime:2.6.1] /home/runner/.gradle/caches/8.13/transforms/3539e40bdb229cb5fd4adff2ce262e36/transformed/room-runtime-2.6.1/AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.room:room-ktx:2.6.1] /home/runner/.gradle/caches/8.13/transforms/f1fb1bc472121215caa8eac417b2397b/transformed/room-ktx-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] /home/runner/.gradle/caches/8.13/transforms/c3e622e2d2bfe554466d70c8f34d0891/transformed/sqlite-framework-2.4.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite:2.4.0] /home/runner/.gradle/caches/8.13/transforms/7f13ce46f94bb6c2b33a9f52be30edf6/transformed/sqlite-2.4.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.1] /home/runner/.gradle/caches/8.13/transforms/fbb50094ef1f743193fd2f21c940c077/transformed/runtime-saveable-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.7.1] /home/runner/.gradle/caches/8.13/transforms/9976a0ca16b5c50a322953ef544ba589/transformed/runtime-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.security:security-crypto:1.1.0-alpha06] /home/runner/.gradle/caches/8.13/transforms/aaf7aef86fde25b261d32627137269d9/transformed/security-crypto-1.1.0-alpha06/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.exifinterface:exifinterface:1.3.7] /home/runner/.gradle/caches/8.13/transforms/e2f67770037b89039981b31d16536f1b/transformed/exifinterface-1.3.7/AndroidManifest.xml:17:1-24:12
+MERGED from [com.github.tdlibx:td:1.8.56] /home/runner/.gradle/caches/8.13/transforms/dddb6bdb34b42f5b53d13d92a5a3f0e4/transformed/td-1.8.56/AndroidManifest.xml:21:1-34:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/runner/.gradle/caches/8.13/transforms/c6c74e74a00f83f2afbcdeb797cdac24/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/runner/.gradle/caches/8.13/transforms/00f827a2de8ff32ee0569959e595370a/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:15:1-38:12
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/runner/.gradle/caches/8.13/transforms/27722d216e87635e45d8e586873e2806/transformed/transport-runtime-2.2.6/AndroidManifest.xml:15:1-41:12
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] /home/runner/.gradle/caches/8.13/transforms/f939016641b375eca57d6afa9ddbd654/transformed/transport-api-2.2.1/AndroidManifest.xml:15:1-22:12
+MERGED from [com.google.firebase:firebase-components:16.1.0] /home/runner/.gradle/caches/8.13/transforms/03c02ae214b01188bc686e67d1c2168f/transformed/firebase-components-16.1.0/AndroidManifest.xml:15:1-23:12
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] /home/runner/.gradle/caches/8.13/transforms/4fa095f7bd36741f6d16394d169fc376/transformed/firebase-encoders-json-17.1.0/AndroidManifest.xml:15:1-23:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/runner/.gradle/caches/8.13/transforms/94c5209e3bce4813c2378ffc88a46fe6/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/runner/.gradle/caches/8.13/transforms/9a5e8f0d3fae8e95fed53d7a6f983113/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.13/transforms/5062e41d36bf57a9c926aad34bb441a3/transformed/profileinstaller-1.3.1/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/runner/.gradle/caches/8.13/transforms/e6e22955e3411272d4bb3e5de266b6c8/transformed/startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.0.0] /home/runner/.gradle/caches/8.13/transforms/9eb8a4a37300bcf5d141f8e79dd73d31/transformed/tracing-1.0.0/AndroidManifest--- proj/app/build/intermediates/manifest_merge_blame_file/release/processReleaseMainManifest/manifest-merger-blame-release-report.txt
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.lite.gallery"
+4    android:versionCode="2"
+5    android:versionName="2.1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:5:5-67
+11-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:5:22-64
+12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+12-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:6:5-79
+12-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:6:22-76
+13    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+13-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:8:5-77
+13-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:8:22-74
+14    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+14-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:9:5-87
+14-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:9:22-84
+15    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+15-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:10:5-92
+15-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:10:22-89
+16    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+16-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:5-77
+16-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:22-74
+17    <uses-permission android:name="android.permission.WAKE_LOCK" />
+17-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:12:5-68
+17-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:12:22-65
+18    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+18-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:14:5-76
+18-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:14:22-73
+19    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+19-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:15:5-75
+19-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:15:22-72
+20    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+20-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:16:5-90
+20-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:16:22-87
+21    <uses-permission
+21-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:17:5-107
+22        android:name="android.permission.READ_EXTERNAL_STORAGE"
+22-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:17:22-77
+23        android:maxSdkVersion="32" />
+23-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:17:78-104
+24    <uses-permission
+24-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:18:5-108
+25        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+25-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:18:22-78
+26        android:maxSdkVersion="29" />
+26-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:18:79-105
+27    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+27-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:19:5-80
+27-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:19:22-77
+28
+29    <permission
+29-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.13/transforms/5cd145fe45692bd109267456e7fe2c1c/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+30        android:name="com.lite.gallery.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+30-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.13/transforms/5cd145fe45692bd109267456e7fe2c1c/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+31        android:protectionLevel="signature" />
+31-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.13/transforms/5cd145fe45692bd109267456e7fe2c1c/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+32
+33    <uses-permission android:name="com.lite.gallery.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+33-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.13/transforms/5cd145fe45692bd109267456e7fe2c1c/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+33-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.13/transforms/5cd145fe45692bd109267456e7fe2c1c/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+34
+35    <application
+35-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:21:5-66:19
+36        android:name="com.lite.gallery.GalleryApp"
+36-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:24:9-35
+37        android:allowBackup="false"
+37-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:25:9-36
+38        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+38-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.13/transforms/5cd145fe45692bd109267456e7fe2c1c/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+39        android:extractNativeLibs="false"
+40        android:icon="@mipmap/ic_launcher"
+40-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:27:9-43
+41        android:label="Photos"
+41-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:29:9-31
+42        android:largeHeap="true"
+42-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:26:9-33
+43        android:requestLegacyExternalStorage="true"
+43-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:23:9-52
+44        android:roundIcon="@mipmap/ic_launcher_round"
+44-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:28:9-54
+45        android:theme="@style/Theme.Gallery" >
+45-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:30:9-45
+46        <activity
+46-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:32:9-41:20
+47            android:name="com.lite.gallery.MainActivity"
+47-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:33:13-41
+48            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+48-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:35:13-106
+49            android:exported="true"
+49-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:34:13-36
+50            android:windowSoftInputMode="adjustResize" >
+50-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:36:13-55
+51            <intent-filter>
+51-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:37:13-40:29
+52                <action android:name="android.intent.action.MAIN" />
+52-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:38:17-69
+52-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:38:25-66
+53
+54                <category android:name="android.intent.category.LAUNCHER" />
+54-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:39:17-77
+54-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:39:27-74
+55            </intent-filter>
+56        </activity>
+57
+58        <service
+58-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:43:9-46:56
+59            android:name="com.lite.gallery.BackupService"
+59-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:44:13-42
+60            android:exported="false"
+60-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:45:13-37
+61            android:foregroundServiceType="dataSync" />
+61-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:46:13-53
+62        <service
+62-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:48:9-55:19
+63            android:name="com.lite.gallery.PlaybackService"
+63-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:49:13-44
+64            android:exported="true"
+64-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:50:13-36
+65            android:foregroundServiceType="mediaPlayback" >
+65-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:51:13-58
+66            <intent-filter>
+66-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:52:13-54:29
+67                <action android:name="androidx.media3.session.MediaSessionService" />
+67-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:53:17-86
+67-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:53:25-83
+68            </intent-filter>
+69        </service>
+70
+71        <provider
+72            android:name="androidx.core.content.FileProvider"
+72-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:58:13-62
+73            android:authorities="com.lite.gallery.files"
+73-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:59:13-57
+74            android:exported="false"
+74-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:60:13-37
+75            android:grantUriPermissions="true" >
+75-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:61:13-47
+76            <meta-data
+76-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:62:13-64:54
+77                android:name="android.support.FILE_PROVIDER_PATHS"
+77-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:63:17-67
+78                android:resource="@xml/file_paths" />
+78-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:64:17-51
+79        </provider>
+80
+81        <service
+81-->[com.google.android.gms:play-services-mlkit-face-detection:17.1.0] /home/runner/.gradle/caches/8.13/transforms/d7b824b5c1c97e5b3c65cd85fb348a19/transformed/play-services-mlkit-face-detection-17.1.0/AndroidManifest.xml:9:9-15:19
+82            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+82-->[com.google.android.gms:play-services-mlkit-face-detection:17.1.0] /home/runner/.gradle/caches/8.13/transforms/d7b824b5c1c97e5b3c65cd85fb348a19/transformed/play-services-mlkit-face-detection-17.1.0/AndroidManifest.xml:10:13-91
+83            android:directBootAware="true"
+83-->[com.google.mlkit:common:18.10.0] /home/runner/.gradle/caches/8.13/transforms/e2e928e63c52d6274e5ab924f2b36669/transformed/common-18.10.0/AndroidManifest.xml:17:13-43
+84            android:exported="false" >
+84-->[com.google.android.gms:play-services-mlkit-face-detection:17.1.0] /home/runner/.gradle/caches/8.13/transforms/d7b824b5c1c97e5b3c65cd85fb348a19/transformed/play-services-mlkit-face-detection-17.1.0/AndroidManifest.xml:11:13-37
+85            <meta-data
+85-->[com.google.android.gms:play-services-mlkit-face-detection:17.1.0] /home/runner/.gradle/caches/8.13/transforms/d7b824b5c1c97e5b3c65cd85fb348a19/transformed/play-services-mlkit-face-detection-17.1.0/AndroidManifest.xml:12:13-14:85
+86                android:name="com.google.firebase.components:com.google.mlkit.vision.face.internal.FaceRegistrar"
+86-->[com.google.android.gms:play-services-mlkit-face-detection:17.1.0] /home/runner/.gradle/caches/8.13/transforms/d7b824b5c1c97e5b3c65cd85fb348a19/transformed/play-services-mlkit-face-detection-17.1.0/AndroidManifest.xml:13:17-114
+87                android:value="com.google.firebase.components.ComponentRegistrar" />
+87-->[com.google.android.gms:play-services-mlkit-face-detection:17.1.0] /home/runner/.gradle/caches/8.13/transforms/d7b824b5c1c97e5b3c65cd85fb348a19/transformed/play-services-mlkit-face-detection-17.1.0/AndroidManifest.xml:14:17-82
+88            <meta-data
+88-->[com.google.mlkit:vision-common:17.2.0] /home/runner/.gradle/caches/8.13/transforms/aaa8fa76c6bec116fadb4f1f14ef0fd7/transformed/vision-common-17.2.0/AndroidManifest.xml:12:13-14:85
+89                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+89-->[com.google.mlkit:vision-common:17.2.0] /home/runner/.gradle/caches/8.13/transforms/aaa8fa76c6bec116fadb4f1f14ef0fd7/transformed/vision-common-17.2.0/AndroidManifest.xml:13:17-124
+90                android:value="com.google.firebase.components.ComponentRegistrar" />
+90-->[com.google.mlkit:vision-common:17.2.0] /home/runner/.gradle/caches/8.13/transforms/aaa8fa76c6bec116fadb4f1f14ef0fd7/transformed/vision-common-17.2.0/AndroidManifest.xml:14:17-82
+91            <meta-data
+91-->[com.google.mlkit:common:18.10.0] /home/runner/.gradle/caches/8.13/transforms/e2e928e63c52d6274e5ab924f2b36669/transformed/common-18.10.0/AndroidManifest.xml:20:13-22:85
+92                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+92-->[com.google.mlkit:common:18.10.0] /home/runner/.gradle/caches/8.13/transforms/e2e928e63c52d6274e5ab924f2b36669/transformed/common-18.10.0/AndroidManifest.xml:21:17-120
+93                android:value="com.google.firebase.components.ComponentRegistrar" />
+93-->[com.google.mlkit:common:18.10.0] /home/runner/.gradle/caches/8.13/transforms/e2e928e63c52d6274e5ab924f2b36669/transformed/common-18.10.0/AndroidManifest.xml:22:17-82
+94        </service>
+95
+96        <provider
+96-->[com.google.mlkit:common:18.10.0] /home/runner/.gradle/caches/8.13/transforms/e2e928e63c52d6274e5ab924f2b36669/transformed/common-18.10.0/AndroidManifest.xml:9:9-13:38
+97            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+97-->[com.google.mlkit:common:18.10.0] /home/runner/.gradle/caches/8.13/transforms/e2e928e63c52d6274e5ab924f2b36669/transformed/common-18.10.0/AndroidManifest.xml:10:13-78
+98            android:authorities="com.lite.gallery.mlkitinitprovider"
+98-->[com.google.mlkit:common:18.10.0] /home/runner/.gradle/caches/8.13/transforms/e2e928e63c52d6274e5ab924f2b36669/transformed/common-18.10.0/AndroidManifest.xml:11:13-69
+99            android:exported="false"
+99-->[com.google.mlkit:common:18.10.0] /home/runner/.gradle/caches/8.13/transforms/e2e928e63c52d6274e5ab924f2b36669/transformed/common-18.10.0/AndroidManifest.xml:12:13-37
+100            android:initOrder="99" />
+100-->[com.google.mlkit:common:18.10.0] /home/runner/.gradle/caches/8.13/transforms/e2e928e63c52d6274e5ab924f2b36669/transformed/common-18.10.0/AndroidManifest.xml:13:13-35
+101
+102        <activity
+102-->[com.google.android.gms:play-services-base:18.1.0] /home/runner/.gradle/caches/8.13/transforms/58a8131bbc51d68f97da6958d0f531c1/transformed/play-services-base-18.1.0/AndroidManifest.xml:20:9-22:45
+103            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+103-->[com.google.android.gms:play-services-base:18.1.0] /home/runner/.gradle/caches/8.13/transforms/58a8131bbc51d68f97da6958d0f531c1/transformed/play-services-base-18.1.0/AndroidManifest.xml:20:19-85
+104            android:exported="false"
+104-->[com.google.android.gms:play-services-base:18.1.0] /home/runner/.gradle/caches/8.13/transforms/58a8131bbc51d68f97da6958d0f531c1/transformed/play-services-base-18.1.0/AndroidManifest.xml:22:19-43
+105            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+105-->[com.google.android.gms:play-services-base:18.1.0] /home/runner/.gradle/caches/8.13/transforms/58a8131bbc51d68f97da6958d0f531c1/transformed/play-services-base-18.1.0/AndroidManifest.xml:21:19-78
+106
+107        <meta-data
+107-->[com.google.android.gms:play-services-basement:18.1.0] /home/runner/.gradle/caches/8.13/transforms/014914298cc594d0874ec0032a22a2f9/transformed/play-services-basement-18.1.0/AndroidManifest.xml:21:9-23:69
+108            android:name="com.google.android.gms.version"
+108-->[com.google.android.gms:play-services-basement:18.1.0] /home/runner/.gradle/caches/8.13/transforms/014914298cc594d0874ec0032a22a2f9/transformed/play-services-basement-18.1.0/AndroidManifest.xml:22:13-58
+109            android:value="@integer/google_play_services_version" />
+109-->[com.google.android.gms:play-services-basement:18.1.0] /home/runner/.gradle/caches/8.13/transforms/014914298cc594d0874ec0032a22a2f9/transformed/play-services-basement-18.1.0/AndroidManifest.xml:23:13-66
+110
+111        <provider
+111-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.13/transforms/bcb8a04d8d54bd8adacc7b0162249924/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+112            android:name="androidx.startup.InitializationProvider"
+112-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.13/transforms/bcb8a04d8d54bd8adacc7b0162249924/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+113            android:authorities="com.lite.gallery.androidx-startup"
+113-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.13/transforms/bcb8a04d8d54bd8adacc7b0162249924/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+114            android:exported="false" >
+114-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.13/transforms/bcb8a04d8d54bd8adacc7b0162249924/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+115            <meta-data
+115-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.13/transforms/bcb8a04d8d54bd8adacc7b0162249924/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+116                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+116-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.13/transforms/bcb8a04d8d54bd8adacc7b0162249924/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+117                android:value="androidx.startup" />
+117-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.13/transforms/bcb8a04d8d54bd8adacc7b0162249924/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+118            <meta-data
+118-->[androidx.lifecycle:lifecycle-process:2.8.6] /home/runner/.gradle/caches/8.13/transforms/9a68cab28108395286fa49af65964198/transformed/lifecycle-process-2.8.6/AndroidManifest.xml:29:13-31:52
+119                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+119-->[androidx.lifecycle:lifecycle-process:2.8.6] /home/runner/.gradle/caches/8.13/transforms/9a68cab28108395286fa49af65964198/transformed/lifecycle-process-2.8.6/AndroidManifest.xml:30:17-78
+120                android:value="androidx.startup" />
+120-->[androidx.lifecycle:lifecycle-process:2.8.6] /home/runner/.gradle/caches/8.13/transforms/9a68cab28108395286fa49af65964198/transformed/lifecycle-process-2.8.6/AndroidManifest.xml:31:17-49
+121            <meta-data
+121-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.13/transforms/5062e41d36bf57a9c926aad34bb441a3/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+122                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+122-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.13/transforms/5062e41d36bf57a9c926aad34bb441a3/tra===== app manifest =====
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+
+    <application
+        tools:replace="android:allowBackup,android:icon,android:roundIcon,android:label,android:theme,android:requestLegacyExternalStorage"
+        android:requestLegacyExternalStorage="true"
+        android:name=".GalleryApp"
+        android:allowBackup="false"
+        android:largeHeap="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="Photos"
+        android:theme="@style/Theme.Gallery">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".BackupService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".PlaybackService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>
