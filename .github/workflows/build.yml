@@ -100,7 +100,9 @@ jobs:
           sed -i 's/\.videoFrameMillis(100)\.crossfade(180)\.build()/.videoFrameMillis(100).allowRgb565(true).build()/' "$SRC/ui/Common.kt"
           # memory cache বড় করা, যাতে স্ক্রল করে ফিরলে আবার decode না লাগে
           sed -i 's/maxSizePercent(0\.25)/maxSizePercent(0.35)/' "$SRC/GalleryApp.kt"
-          grep -n 'allowRgb565' "$SRC/ui/Common.kt"
+          # INEXACT হলে বড় PNG screenshot ~540x1200 (প্রায় 2.6MB) হয়ে cache-এ বসত; EXACT হলে ছোট করে বসে
+          sed -i 's/Precision\.INEXACT/Precision.EXACT/' "$SRC/ui/Common.kt"
+          grep -n 'allowRgb565\|Precision' "$SRC/ui/Common.kt"
           grep -n 'maxSizePercent' "$SRC/GalleryApp.kt"
 
       - uses: actions/setup-java@v4
