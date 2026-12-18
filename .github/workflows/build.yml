@@ -1,3 +1,4 @@
+
 name: Build Release APK
 
 on:
@@ -54,6 +55,16 @@ jobs:
           fi
           grep -n 'MediaMetadataRetriever' "$FILE"
 
+      - name: Fix localeFilters (needs AGP 8.8+)
+        run: |
+          set -e
+          F="$APP/app/build.gradle.kts"
+          sed -i '/localeFilters += listOf("en", "bn")/d' "$F"
+          if ! grep -q 'resourceConfigurations' "$F"; then
+            sed -i 's/^\(\s*\)versionName = \(.*\)$/&\n\1resourceConfigurations += listOf("en", "bn")/' "$F"
+          fi
+          grep -n 'resourceConfigurations\|localeFilters' "$F" || true
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -75,13 +86,10 @@ jobs:
         shell: bash
         run: |
           LOG="$GITHUB_WORKSPACE/build.log"
-          N=$(grep -n '^FAILURE:' "$LOG" | head -1 | cut -d: -f1 || true)
-          [ -n "$N" ] || N=$(wc -l < "$LOG")
-          S=$(( N > 80 ? N - 80 : 1 ))
           {
-            echo "## Build errors (log just before FAILURE)"
+            echo "## Build errors"
             echo '```'
-            sed -n "${S},$((N + 12))p" "$LOG" | sed 's/\x1b\[[0-9;]*m//g'
+            sed 's/\x1b\[[0-9;]*m//g' "$LOG" | grep -vE '^\s+at |^\s*\.\.\. [0-9]+ more' | grep -E '^e: |What went wrong|Caused by|Unresolved|Execution failed|FAILURE|error:' | head -60
             echo '```'
             echo "## Manifest merger report"
             echo '```'
@@ -96,12 +104,12 @@ jobs:
         if: failure()
         shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/ci" 
+          mkdir -p "$RUNNER_TEMP/ci"
           OUT="$RUNNER_TEMP/ci/last-error.txt"
           {
             echo "run: ${{ github.run_number }}"
-            echo "===== build.log (last 250 lines) ====="
-            tail -n 250 "$GITHUB_WORKSPACE/build.log" | sed 's/\x1b\[[0-9;]*m//g'
+            echo "===== build.log (stack frames removed) ====="
+            sed 's/\x1b\[[0-9;]*m//g' "$GITHUB_WORKSPACE/build.log" | grep -vE '^\s+at |^\s*\.\.\. [0-9]+ more' | head -n 250
             echo "===== manifest merger reports ====="
             for f in $(find "$APP" -name 'manifest-merger-*-report.txt'); do
               echo "--- $f"; head -c 20000 "$f"
