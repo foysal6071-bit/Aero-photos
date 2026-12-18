@@ -71,6 +71,10 @@ jobs:
           [ -f "$F" ] || { echo "GalleryViewModel.kt not found"; exit 1; }
           sed -i 's/^\(\s*\)else startAutoBackup()$/\1else if (loggedIn \&\& tgState == "ready" \&\& prefs.tgChannel != 0L) startAutoBackup()/' "$F"
           grep -n 'startAutoBackup()' "$F"
+          # একই import দুইবার থাকলে (যেমন FlowPreview) দ্বিতীয়টা মুছে ফেলা
+          find "$APP/app/src" -name '*.kt' -print0 | while IFS= read -r -d '' K; do
+            awk '!(/^import / && seen[$0]++)' "$K" > "$K.tmp" && mv "$K.tmp" "$K"
+          done
 
       - uses: actions/setup-java@v4
         with:
