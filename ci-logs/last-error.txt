@@ -1,4 +1,4 @@
-run: 43
+run: 44
 ===== build.log (stack frames removed) =====
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -33,36 +33,40 @@ Daemon will be stopped at the end of the build
 > Task :app:javaPreCompileRelease
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:mergeReleaseNativeLibs
-> Task :app:processReleaseResources
-> Task :app:checkReleaseDuplicateClasses
-> Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:processReleaseResources
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:mergeReleaseNativeLibs
+> Task :app:mergeReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processApplicationManifestReleaseForBundle
+> Task :app:compressReleaseAssets
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libface_detector_v2_jni.so, libtdjni.so, libtensorflowlite_jni.so.
 
-> Task :app:mergeReleaseAssets
-> Task :app:extractReleaseNativeSymbolTables
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:compressReleaseAssets
-> Task :app:processApplicationManifestReleaseForBundle
-> Task :app:collectReleaseDependencies
 > Task :app:bundleReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :app:extractReleaseNativeSymbolTables
 > Task :app:sdkReleaseDependencyData
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
 > Task :app:kspReleaseKotlin
 
 > Task :app:compileReleaseKotlin FAILED
-e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/GalleryViewModel.kt:20:27 Conflicting import: imported name 'FlowPreview' is ambiguous.
-e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/GalleryViewModel.kt:35:27 Conflicting import: imported name 'FlowPreview' is ambiguous.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797556264081.json
+e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/GalleryViewModel.kt:121:5 Platform declaration clash: The following declarations have the same JVM signature (setCellularBackup(Z)V):
+    fun `<set-cellularBackup>`(`<set-?>`: Boolean): Unit defined in com.lite.gallery.GalleryViewModel
+    fun setCellularBackup(on: Boolean): Unit defined in com.lite.gallery.GalleryViewModel
+e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/GalleryViewModel.kt:283:5 Platform declaration clash: The following declarations have the same JVM signature (setCellularBackup(Z)V):
+    fun `<set-cellularBackup>`(`<set-?>`: Boolean): Unit defined in com.lite.gallery.GalleryViewModel
+    fun setCellularBackup(on: Boolean): Unit defined in com.lite.gallery.GalleryViewModel
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797556638662.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Aero-photos/Aero-photos/proj/build/reports/problems/problems-report.html
 
@@ -90,7 +94,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 30s
+BUILD FAILED in 51s
 36 actionable tasks: 36 executed
 ===== manifest merger reports =====
 --- proj/app/build/outputs/logs/manifest-merger-release-report.txt
