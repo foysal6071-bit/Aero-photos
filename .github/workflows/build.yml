@@ -81,6 +81,28 @@ jobs:
             awk '!(/^import / && seen[$0]++)' "$K" > "$K.tmp" && mv "$K.tmp" "$K"
           done
 
+      - name: Fix zoom black screen (NaN centroid)
+        run: |
+          set -e
+          Z="$APP/app/src/main/java/com/lite/gallery/ui/Zoom.kt"
+          [ -f "$Z" ] || { echo "Zoom.kt not found"; exit 1; }
+          # শেষ আঙুল তুললে calculateCentroid NaN দেয়, তাতে offset NaN হয়ে ছবি উধাও হতো
+          if ! grep -q 'centroid.x.isNaN()' "$Z"; then
+            sed -i 's/^\(\s*\)fun transform(centroid: Offset, pan: Offset, zoom: Float) {$/&\n\1    if (centroid.x.isNaN() || centroid.y.isNaN() || pan.x.isNaN() || pan.y.isNaN() || zoom.isNaN()) return/' "$Z"
+          fi
+          grep -n -A2 'fun transform' "$Z"
+
+      - name: Speed up thumbnail scrolling
+        run: |
+          set -e
+          SRC="$APP/app/src/main/java/com/lite/gallery"
+          # থাম্বনেইলে crossfade বাদ + RGB565 (কম মেমরি, দ্রুত decode)
+          sed -i 's/\.videoFrameMillis(100)\.crossfade(180)\.build()/.videoFrameMillis(100).allowRgb565(true).build()/' "$SRC/ui/Common.kt"
+          # memory cache বড় করা, যাতে স্ক্রল করে ফিরলে আবার decode না লাগে
+          sed -i 's/maxSizePercent(0\.25)/maxSizePercent(0.35)/' "$SRC/GalleryApp.kt"
+          grep -n 'allowRgb565' "$SRC/ui/Common.kt"
+          grep -n 'maxSizePercent' "$SRC/GalleryApp.kt"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
