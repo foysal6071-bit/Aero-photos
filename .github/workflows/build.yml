@@ -71,6 +71,11 @@ jobs:
           [ -f "$F" ] || { echo "GalleryViewModel.kt not found"; exit 1; }
           sed -i 's/^\(\s*\)else startAutoBackup()$/\1else if (loggedIn \&\& tgState == "ready" \&\& prefs.tgChannel != 0L) startAutoBackup()/' "$F"
           grep -n 'startAutoBackup()' "$F"
+          # property setter আর fun setCellularBackup-এর JVM signature clash ঠেকানো
+          if ! grep -q 'changeCellularBackup' "$F"; then
+            sed -i 's/^\(\s*\)fun setCellularBackup(on: Boolean) {/\1@JvmName("changeCellularBackup")\n\1fun setCellularBackup(on: Boolean) {/' "$F"
+          fi
+          grep -n -B1 'fun setCellularBackup' "$F"
           # একই import দুইবার থাকলে (যেমন FlowPreview) দ্বিতীয়টা মুছে ফেলা
           find "$APP/app/src" -name '*.kt' -print0 | while IFS= read -r -d '' K; do
             awk '!(/^import / && seen[$0]++)' "$K" > "$K.tmp" && mv "$K.tmp" "$K"
