@@ -1,15 +1,18 @@
-run: 35
+run: 39
 ===== build.log (last 250 lines) =====
-> Task :app:mergeReleaseShaders
+> Task :app:checkReleaseDuplicateClasses
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libtdjni.so.
 
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:extractReleaseNativeSymbolTables
 > Task :app:mergeReleaseAssets
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processApplicationManifestReleaseForBundle
@@ -19,29 +22,26 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:kspReleaseKotlin
 
-> Task :app:compileReleaseKotlin FAILED
-e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/GalleryViewModel.kt:100:5 Platform declaration clash: The following declarations have the same JVM signature (setTab(Lcom/lite/gallery/Tab;)V):
-    fun `<set-tab>`(`<set-?>`: Tab): Unit defined in com.lite.gallery.GalleryViewModel
-    fun setTab(t: Tab): Unit defined in com.lite.gallery.GalleryViewModel
-e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/GalleryViewModel.kt:114:5 Platform declaration clash: The following declarations have the same JVM signature (setAutoBackup(Z)V):
-    fun `<set-autoBackup>`(`<set-?>`: Boolean): Unit defined in com.lite.gallery.GalleryViewModel
-    fun setAutoBackup(on: Boolean): Unit defined in com.lite.gallery.GalleryViewModel
-e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/GalleryViewModel.kt:242:5 Platform declaration clash: The following declarations have the same JVM signature (setTab(Lcom/lite/gallery/Tab;)V):
-    fun `<set-tab>`(`<set-?>`: Tab): Unit defined in com.lite.gallery.GalleryViewModel
-    fun setTab(t: Tab): Unit defined in com.lite.gallery.GalleryViewModel
-e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/GalleryViewModel.kt:1003:5 Platform declaration clash: The following declarations have the same JVM signature (setAutoBackup(Z)V):
-    fun `<set-autoBackup>`(`<set-?>`: Boolean): Unit defined in com.lite.gallery.GalleryViewModel
-    fun setAutoBackup(on: Boolean): Unit defined in com.lite.gallery.GalleryViewModel
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797552424967.json
+> Task :app:kspReleaseKotlin
+e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
+    1. Kotlin compile daemon is ready
+e: The daemon has terminated unexpectedly on startup attempt #2 with error code: 0. The daemon process output:
+    1. Kotlin compile daemon is ready
+Problems may have occurred during auto-selection of GC. The preferred GC is Parallel GC.
+If the problems persist, try adding the JVM option to the Kotlin daemon JVM arguments: -XX:-UseParallelGC.
+GC auto-selection logic is disabled temporary for the next daemon startup.
+e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/GalleryViewModel.kt:1122:9 Expecting an element
+
+> Task :app:kspReleaseKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797554190969.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Aero-photos/Aero-photos/proj/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:compileReleaseKotlin'.
+Execution failed for task ':app:kspReleaseKotlin'.
 > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
    > Compilation error. See log for more details
 
@@ -51,7 +51,7 @@ Execution failed for task ':app:compileReleaseKotlin'.
 > Get more help at https://help.gradle.org.
 
 * Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileReleaseKotlin'.
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:kspReleaseKotlin'.
 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:130)
 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:293)
 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:128)
@@ -248,27 +248,27 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 50s
-36 actionable tasks: 36 executed
+BUILD FAILED in 23s
+35 actionable tasks: 35 executed
 ===== manifest merger reports =====
 --- proj/app/build/outputs/logs/manifest-merger-release-report.txt
 -- Merging decision tree log ---
 provider#androidx.core.content.FileProvider
-INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:35:9-43:20
+INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:36:9-44:20
 	android:grantUriPermissions
-		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:39:13-47
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:40:13-47
 	android:authorities
 		INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml
-		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:37:13-57
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:38:13-57
 	android:exported
-		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:38:13-37
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:39:13-37
 	android:name
-		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:36:13-62
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:37:13-62
 manifest
-ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:2:1-45:12
-INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:2:1-45:12
-INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:2:1-45:12
-INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:2:1-45:12
+ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:2:1-46:12
+INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:2:1-46:12
+INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:2:1-46:12
+INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:2:1-46:12
 MERGED from [io.coil-kt:coil-video:2.7.0] /home/runner/.gradle/caches/8.13/transforms/00170ba5120caabe64fd45c8719333d7/transformed/coil-video-2.7.0/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.media3:media3-ui:1.4.1] /home/runner/.gradle/caches/8.13/transforms/f5c6be5418b8927bb33508a532a794ca/transformed/media3-ui-1.4.1/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.media3:media3-extractor:1.4.1] /home/runner/.gradle/caches/8.13/transforms/78c889c69b922ef7f35f4d981ba06f00/transformed/media3-extractor-1.4.1/AndroidManifest.xml:17:1-22:12
@@ -354,48 +354,51 @@ MERGED from [com.github.tdlibx:td:1.8.56] /home/runner/.gradle/caches/8.13/trans
 MERGED from [com.github.tdlibx:td:1.8.56] /home/runner/.gradle/caches/8.13/transforms/c261d147aa4e63a331a900079b42e39a/transformed/td-1.8.56/AndroidManifest.xml:26:5-67
 	android:name
 		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:5:22-64
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:6:5-79
+MERGED from [androidx.media3:media3-common:1.4.1] /home/runner/.gradle/caches/8.13/transforms/0b0295609849c4a702b1708d75868a7b/transformed/media3-common-1.4.1/AndroidManifest.xml:22:5-79
+MERGED from [androidx.media3:media3-common:1.4.1] /home/runner/.gradle/caches/8.13/transforms/0b0295609849c4a702b1708d75868a7b/transformed/media3-common-1.4.1/AndroidManifest.xml:22:5-79
+MERGED from [androidx.media3:media3-exoplayer:1.4.1] /home/runner/.gradle/caches/8.13/transforms/17527841fbc0fcb2dec8021f10c67d18/transformed/media3-exoplayer-1.4.1/AndroidManifest.xml:22:5-79
+MERGED from [androidx.media3:media3-exoplayer:1.4.1] /home/runner/.gradle/caches/8.13/transforms/17527841fbc0fcb2dec8021f10c67d18/transformed/media3-exoplayer-1.4.1/AndroidManifest.xml:22:5-79
+	android:name
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:6:22-76
 uses-permission#android.permission.READ_MEDIA_IMAGES
-ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:7:5-76
+ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:8:5-76
 	android:name
-		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:7:22-73
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:8:22-73
 uses-permission#android.permission.READ_MEDIA_VIDEO
-ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:8:5-75
+ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:9:5-75
 	android:name
-		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:8:22-72
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:9:22-72
 uses-permission#android.permission.READ_MEDIA_VISUAL_USER_SELECTED
-ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:9:5-90
+ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:10:5-90
 	android:name
-		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:9:22-87
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:10:22-87
 uses-permission#android.permission.READ_EXTERNAL_STORAGE
-ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:10:5-107
+ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:5-107
 	android:maxSdkVersion
-		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:10:78-104
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:78-104
 	android:name
-		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:10:22-77
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:22-77
 uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
-ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:5-108
+ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:12:5-108
 MERGED from [com.github.tdlibx:td:1.8.56] /home/runner/.gradle/caches/8.13/transforms/c261d147aa4e63a331a900079b42e39a/transformed/td-1.8.56/AndroidManifest.xml:27:5-81
 MERGED from [com.github.tdlibx:td:1.8.56] /home/runner/.gradle/caches/8.13/transforms/c261d147aa4e63a331a900079b42e39a/transformed/td-1.8.56/AndroidManifest.xml:27:5-81
 	android:maxSdkVersion
-		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:79-105
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:12:79-105
 	android:name
-		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:22-78
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:12:22-78
 uses-permission#android.permission.ACCESS_MEDIA_LOCATION
-ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:12:5-80
+ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:13:5-80
 	android:name
-		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:12:22-77
+		ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:13:22-77
 application
-ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:14:5-44:19
-INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:14:5-44:19
+ADDED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:15:5-45:19
+INJECTED from /home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:15:5-45:19
 MERGED from [androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.13/transforms/a6a5b6ebe092d52f1cd7f014de6b5038/transformed/emoji2-1.3.0/AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.13/transforms/a6a5b6ebe092d52f1cd7f014de6b5038/transformed/emoji2-1.3.0/AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.lifecycle:lifecycle-process:2.8.6] /home/runner/.gradle/caches/8.13/transforms/91fcf0c6ceb043a4e4cee7ea60ba3397/transformed/lifecycle-process-2.8.6/AndroidManifest.xml:23:5-33:19
-MERGED from [androidx.lifecycle:lifecycle-process:2.8.6] /home/runner/.gradle/caches/8.13/transforms/91fcf0c6ceb043a4e4cee7ea60ba3397/transformed/lifecycle-process-2.8.6/AndroidManifest.xml:23:5-33:19
-MERGED from [androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.13/transforms/8b341f43bfb31e61cc4c8b94c16a6672/transformed/core-1.13.1/AndroidManifest.xml:28:5-89
-MERGED from [androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.13/transforms/8b341f43bfb31e61cc4c8b94c16a6672/transformed/core-1.13.1/AndroidManifest.xml:28:5-89
-MERGED from [androidx.room:room-runtime:2.6.1] /home/runner/.gradle/caches/8.13/transforms/1df6ede3ddc275ebaad1015e53a1425e/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
-MERGED from [androidx.room:room-runtime:2.6.1] /home/runner/.gradle/caches/8.13/transforms/1df6ede3ddc275ebaad1015e53a1425e/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
-MERGED from [com.github.tdlibx:td:1.8.56] /home/runner/.gradle/caches/8.13/transforms/c261d147aa4e63a331a900079b42e39a/transformed/td-1.8.56/--- proj/app/build/intermediates/manifest_merge_blame_file/release/processReleaseMainManifest/manifest-merger-blame-release-report.txt
+MERGED from [androidx--- proj/app/build/intermediates/manifest_merge_blame_file/release/processReleaseMainManifest/manifest-merger-blame-release-report.txt
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.lite.gallery"
@@ -409,33 +412,33 @@ MERGED from [com.github.tdlibx:td:1.8.56] /home/runner/.gradle/caches/8.13/trans
 11    <uses-permission android:name="android.permission.INTERNET" />
 11-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:5:5-67
 11-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:5:22-64
-12    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-12-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:7:5-76
-12-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:7:22-73
-13    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
-13-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:8:5-75
-13-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:8:22-72
-14    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
-14-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:9:5-90
-14-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:9:22-87
-15    <uses-permission
-15-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:10:5-107
-16        android:name="android.permission.READ_EXTERNAL_STORAGE"
-16-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:10:22-77
-17        android:maxSdkVersion="32" />
-17-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:10:78-104
-18    <uses-permission
-18-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:5-108
-19        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-19-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:22-78
-20        android:maxSdkVersion="29" />
-20-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:79-105
-21    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
-21-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:12:5-80
-21-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:12:22-77
-22    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-22-->[androidx.media3:media3-common:1.4.1] /home/runner/.gradle/caches/8.13/transforms/0b0295609849c4a702b1708d75868a7b/transformed/media3-common-1.4.1/AndroidManifest.xml:22:5-79
-22-->[androidx.media3:media3-common:1.4.1] /home/runner/.gradle/caches/8.13/transforms/0b0295609849c4a702b1708d75868a7b/transformed/media3-common-1.4.1/AndroidManifest.xml:22:22-76
+12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+12-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:6:5-79
+12-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:6:22-76
+13    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+13-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:8:5-76
+13-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:8:22-73
+14    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+14-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:9:5-75
+14-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:9:22-72
+15    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+15-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:10:5-90
+15-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:10:22-87
+16    <uses-permission
+16-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:5-107
+17        android:name="android.permission.READ_EXTERNAL_STORAGE"
+17-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:22-77
+18        android:maxSdkVersion="32" />
+18-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:11:78-104
+19    <uses-permission
+19-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:12:5-108
+20        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+20-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:12:22-78
+21        android:maxSdkVersion="29" />
+21-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:12:79-105
+22    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+22-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:13:5-80
+22-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:13:22-77
 23
 24    <permission
 24-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.13/transforms/8b341f43bfb31e61cc4c8b94c16a6672/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
@@ -449,61 +452,61 @@ MERGED from [com.github.tdlibx:td:1.8.56] /home/runner/.gradle/caches/8.13/trans
 28-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.13/transforms/8b341f43bfb31e61cc4c8b94c16a6672/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
 29
 30    <application
-30-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:14:5-44:19
+30-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:15:5-45:19
 31        android:name="com.lite.gallery.GalleryApp"
-31-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:17:9-35
+31-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:18:9-35
 32        android:allowBackup="false"
-32-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:18:9-36
+32-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:19:9-36
 33        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 33-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.13/transforms/8b341f43bfb31e61cc4c8b94c16a6672/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
 34        android:extractNativeLibs="false"
 35        android:icon="@mipmap/ic_launcher"
-35-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:19:9-43
+35-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:20:9-43
 36        android:label="Photos"
-36-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:21:9-31
+36-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:22:9-31
 37        android:requestLegacyExternalStorage="true"
-37-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:16:9-52
+37-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:17:9-52
 38        android:roundIcon="@mipmap/ic_launcher_round"
-38-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:20:9-54
+38-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:21:9-54
 39        android:theme="@style/Theme.Gallery" >
-39-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:22:9-45
+39-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:23:9-45
 40        <activity
-40-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:24:9-33:20
+40-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:25:9-34:20
 41            android:name="com.lite.gallery.MainActivity"
-41-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:25:13-41
+41-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:26:13-41
 42            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
-42-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:27:13-106
+42-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:28:13-106
 43            android:exported="true"
-43-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:26:13-36
+43-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:27:13-36
 44            android:windowSoftInputMode="adjustResize" >
-44-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:28:13-55
+44-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:29:13-55
 45            <intent-filter>
-45-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:29:13-32:29
+45-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:30:13-33:29
 46                <action android:name="android.intent.action.MAIN" />
-46-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:30:17-69
-46-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:30:25-66
+46-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:31:17-69
+46-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:31:25-66
 47
 48                <category android:name="android.intent.category.LAUNCHER" />
-48-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:31:17-77
-48-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:31:27-74
+48-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:32:17-77
+48-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:32:27-74
 49            </intent-filter>
 50        </activity>
 51
 52        <provider
 53            android:name="androidx.core.content.FileProvider"
-53-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:36:13-62
+53-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:37:13-62
 54            android:authorities="com.lite.gallery.files"
-54-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:37:13-57
+54-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:38:13-57
 55            android:exported="false"
-55-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:38:13-37
+55-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:39:13-37
 56            android:grantUriPermissions="true" >
-56-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:39:13-47
+56-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:40:13-47
 57            <meta-data
-57-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:40:13-42:54
+57-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:41:13-43:54
 58                android:name="android.support.FILE_PROVIDER_PATHS"
-58-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:41:17-67
+58-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:42:17-67
 59                android:resource="@xml/file_paths" />
-59-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:42:17-51
+59-->/home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/AndroidManifest.xml:43:17-51
 60        </provider>
 61        <provider
 61-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.13/transforms/a6a5b6ebe092d52f1cd7f014de6b5038/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
@@ -588,6 +591,7 @@ MERGED from [com.github.tdlibx:td:1.8.56] /home/runner/.gradle/caches/8.13/trans
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
