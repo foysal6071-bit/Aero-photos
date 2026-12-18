@@ -1,4 +1,4 @@
-run: 61
+run: 62
 ===== build.log (stack frames removed) =====
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -13,6 +13,7 @@ Daemon will be stopped at the end of the build
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
 > Task :app:parseReleaseLocalResources
+> Task :app:mergeReleaseResources
 
 > Task :app:processReleaseMainManifest
 [org.tensorflow:tensorflow-lite:2.14.0] /home/runner/.gradle/caches/8.13/transforms/fc67772b78783c853bb4bd9f4a39b936/transformed/tensorflow-lite-2.14.0/AndroidManifest.xml Warning:
@@ -28,18 +29,18 @@ Daemon will be stopped at the end of the build
 
 > Task :app:processReleaseManifest
 > Task :app:buildKotlinToolingMetadata
-> Task :app:mergeReleaseResources
+> Task :app:processReleaseManifestForPackage
 > Task :app:javaPreCompileRelease
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:processReleaseManifestForPackage
-> Task :app:checkReleaseDuplicateClasses
 > Task :app:mergeReleaseNativeLibs
+> Task :app:processReleaseResources
+> Task :app:checkReleaseDuplicateClasses
 > Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseArtProfile
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libface_detector_v2_jni.so, libtdjni.so, libtensorflowlite_jni.so.
@@ -48,7 +49,6 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:extractReleaseNativeSymbolTables
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:compressReleaseAssets
-> Task :app:processReleaseResources
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processApplicationManifestReleaseForBundle
 > Task :app:collectReleaseDependencies
@@ -57,7 +57,10 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
+
 > Task :app:kspReleaseKotlin
+e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
+    1. Kotlin compile daemon is ready
 
 > Task :app:compileReleaseKotlin FAILED
 e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/MainActivity.kt:54:60 Unresolved reference 'preferredMinimumDisplayRefreshRate'.
@@ -66,7 +69,7 @@ e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/l
 e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/ui/AppLock.kt:350:50 This API is experimental and is likely to change in the future.
 e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/ui/AppLock.kt:350:53 This API is experimental and is likely to change in the future.
 e: file:///home/runner/work/Aero-photos/Aero-photos/proj/app/src/main/java/com/lite/gallery/ui/Zoom.kt:230:97 Unresolved reference 'addPointerInputChange'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1797595764211.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1797595876709.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Aero-photos/Aero-photos/proj/build/reports/problems/problems-report.html
 
@@ -94,7 +97,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 38s
+BUILD FAILED in 33s
 36 actionable tasks: 36 executed
 ===== manifest merger reports =====
 --- proj/app/build/outputs/logs/manifest-merger-release-report.txt
